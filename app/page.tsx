@@ -398,11 +398,10 @@ export default function CalculatorPage() {
 
           {/* OUTSTANDING PROFIT CARD */}
           <div
-            className={`rounded-2xl p-6 shadow-2xl relative overflow-hidden transition-all duration-300 ${
-              ganancia >= 0
+            className={`rounded-2xl p-6 shadow-2xl relative overflow-hidden transition-all duration-300 ${ganancia >= 0
                 ? "bg-gradient-to-br from-[#0e251d] to-[#102b21] border border-emerald-500/20 shadow-emerald-950/20"
                 : "bg-gradient-to-br from-[#2a1313] to-[#341818] border border-red-500/20 shadow-red-950/20"
-            }`}
+              }`}
             style={
               {
                 "--glow-color": ganancia >= 0 ? "rgba(16, 185, 129, 0.2)" : "rgba(239, 68, 68, 0.2)",
@@ -425,9 +424,8 @@ export default function CalculatorPage() {
 
               <div className="flex items-center gap-3 bg-black/30 py-3.5 px-6 rounded-xl border border-white/5 w-full sm:w-auto justify-between sm:justify-start">
                 <span
-                  className={`text-3xl font-black tracking-tight ${
-                    ganancia >= 0 ? "text-[#10b981]" : "text-red-500"
-                  }`}
+                  className={`text-3xl font-black tracking-tight ${ganancia >= 0 ? "text-[#10b981]" : "text-red-500"
+                    }`}
                 >
                   {formatCOP(ganancia)}
                 </span>
@@ -451,7 +449,7 @@ export default function CalculatorPage() {
         </section>
       </div>
 
-      {/* DOCUMENT SUMMARY SECTION */}
+      {/* SECCION DE EMISION DE DOCUMENTOS */}
       <section className="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-white/10" />
         <h2 className="text-lg font-bold text-slate-100 mb-6 flex items-center gap-2">
