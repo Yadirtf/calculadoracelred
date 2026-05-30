@@ -54,9 +54,12 @@ export default function CalculatorPage() {
     const r2 = numPlataforma - numCupo;
 
     // 3. El cupo a tomar lo dividimos entre la constante (1.3)
-    // Redondeamos a la centena más cercana para que los valores sean "limpios"
-    // r4 = numContado - r3, por lo que r3 + r4 = numContado siempre se mantiene
-    const r3 = Math.round(Math.round(numCupo / numConstante) / 100) * 100;
+    // Usamos FLOOR (siempre hacia abajo) para que r3 × constante NUNCA supere el cupo.
+    // Luego intentamos sumar +50: si candidato × constante ≤ cupo, lo usamos;
+    // si no, conservamos la centena base. Math.round elimina errores de punto flotante.
+    const r3Base = Math.floor(numCupo / numConstante / 100) * 100;
+    const r3Candidato = r3Base + 50;
+    const r3 = Math.round(r3Candidato * numConstante) <= numCupo ? r3Candidato : r3Base;
 
     // 4. Restamos el valor de contado con el valor anterior (r3)
     const r4 = numContado - r3;
