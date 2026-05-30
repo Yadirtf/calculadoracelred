@@ -54,7 +54,9 @@ export default function CalculatorPage() {
     const r2 = numPlataforma - numCupo;
 
     // 3. El cupo a tomar lo dividimos entre la constante (1.3)
-    const r3 = Math.round(numCupo / numConstante);
+    // Redondeamos a la centena más cercana para que los valores sean "limpios"
+    // r4 = numContado - r3, por lo que r3 + r4 = numContado siempre se mantiene
+    const r3 = Math.round(Math.round(numCupo / numConstante) / 100) * 100;
 
     // 4. Restamos el valor de contado con el valor anterior (r3)
     const r4 = numContado - r3;
